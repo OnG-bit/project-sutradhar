@@ -4,63 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Sutradhar | ସୂତ୍ରଧର</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#7c2d12" />
   <style>
-    :root {
-      --bg: #faf6f0;
-      --card: #ffffff;
-      --primary: #7c2d12;
-      --primary-light: #9a3412;
-      --accent: #b45309;
-      --text: #1c1917;
-      --muted: #57534e;
-      --border: #e7e5e4;
-    }
+    :root { --bg: #faf6f0; --card: #ffffff; --primary: #7c2d12; --primary-light: #9a3412; --accent: #b45309; --text: #1c1917; --muted: #57534e; --border: #e7e5e4; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
     .container { max-width: 960px; margin: 0 auto; }
-    header {
-      background: var(--primary); color: #fff; padding: 16px 20px;
-      border-radius: 12px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
-    }
+    header { background: var(--primary); color: #fff; padding: 16px 20px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     header h1 { margin: 0; font-size: 1.35rem; }
     header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.9; }
-    .lang-btn {
-      background: #fff; color: var(--primary); border: none; padding: 8px 14px;
-      border-radius: 8px; font-weight: 600; cursor: pointer;
-    }
+    .lang-btn { background: #fff; color: var(--primary); border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .tab-btn {
-      flex: 1; padding: 12px; border: 1px solid var(--border); background: var(--card);
-      border-radius: 10px; font-weight: 600; cursor: pointer; color: var(--muted);
-    }
+    .tab-btn { flex: 1; padding: 12px; border: 1px solid var(--border); background: var(--card); border-radius: 10px; font-weight: 600; cursor: pointer; color: var(--muted); }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px; margin-bottom: 16px;
-    }
-    .controls {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 14px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 14px; }
     .control-group { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
-    input, select {
-      padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem;
-    }
-    button.action {
-      background: var(--accent); color: #fff; border: none; padding: 9px 14px;
-      border-radius: 8px; font-weight: 600; cursor: pointer;
-    }
-    button.secondary {
-      background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer;
-    }
+    input, select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
+    button.action { background: var(--accent); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    button.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
     .grid-wrap { overflow-x: auto; display: flex; justify-content: center; }
     #loomCanvas { border: 2px solid var(--text); background: #fff; cursor: crosshair; touch-action: none; }
+    #clothWrap { margin-top: 12px; }
+    #clothCanvas { width: 100%; border: 1px solid var(--border); border-radius: 10px; display: block; }
+    .cloth-note { font-size: 0.82rem; color: var(--muted); margin: 6px 0 0; }
     .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .result-box {
-      margin-top: 16px; padding: 16px; background: #fff7ed;
-      border: 1px solid #fed7aa; border-radius: 10px;
-    }
+    .result-box { margin-top: 16px; padding: 16px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; }
     .result-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #fdba74; }
     .result-row.total { border-bottom: none; font-weight: 700; font-size: 1.15rem; color: var(--primary); padding-top: 10px; }
     .hidden { display: none; }
@@ -82,7 +52,6 @@
       <button class="tab-btn" data-tab="calcTab" id="tabCalc">2. Fair-Wage Calculator</button>
     </div>
 
-    <!-- MODULE A: GRID GENERATOR -->
     <section id="gridTab" class="card">
       <div class="controls">
         <div class="control-group">
@@ -108,45 +77,35 @@
         </div>
         <button class="secondary" id="clearGrid">Clear Grid</button>
         <button class="action" id="exportPng">Download Blueprint (PNG)</button>
+        <button class="secondary" id="toggleClothPreview" type="button">Cloth Preview: Off</button>
+        <div class="control-group">
+          <label id="lblBleed" for="clothBleed">Dye Bleed</label>
+          <select id="clothBleed">
+            <option value="0.8">Low</option>
+            <option value="1.5" selected>Medium</option>
+            <option value="2.6">High</option>
+          </select>
+        </div>
       </div>
       <div class="grid-wrap">
         <canvas id="loomCanvas" width="480" height="480"></canvas>
       </div>
+      <div id="clothWrap" class="hidden">
+        <canvas id="clothCanvas" width="720" height="220"></canvas>
+        <p class="cloth-note" id="clothNote">Simulated ikat weave preview; actual yarn alignment depends on tie-and-dye tension.</p>
+      </div>
     </section>
 
-    <!-- MODULE B: FAIR-WAGE CALCULATOR -->
     <section id="calcTab" class="card hidden">
       <div class="calc-grid">
-        <div class="control-group">
-          <label id="lblLength">Fabric Length (meters)</label>
-          <input type="number" id="fabricLength" value="6" min="0.5" step="0.5" />
-        </div>
-        <div class="control-group">
-          <label id="lblYarnCost">Yarn Cost per Meter (₹)</label>
-          <input type="number" id="yarnCost" value="180" min="0" />
-        </div>
-        <div class="control-group">
-          <label id="lblDyeStages">Tie-Dye Stages (Bandha)</label>
-          <input type="number" id="dyeStages" value="3" min="0" />
-        </div>
-        <div class="control-group">
-          <label id="lblDyeRate">Cost per Dye Stage (₹)</label>
-          <input type="number" id="dyeRate" value="250" min="0" />
-        </div>
-        <div class="control-group">
-          <label id="lblHours">Total Loom Hours</label>
-          <input type="number" id="loomHours" value="28" min="1" />
-        </div>
-        <div class="control-group">
-          <label id="lblWage">Fair Hourly Wage (₹)</label>
-          <input type="number" id="hourlyWage" value="80" min="1" />
-        </div>
-        <div class="control-group">
-          <label id="lblMargin">Artisan Savings / Margin (%)</label>
-          <input type="number" id="marginPct" value="15" min="0" max="100" />
-        </div>
+        <div class="control-group"><label id="lblLength">Fabric Length (meters)</label><input type="number" id="fabricLength" value="6" min="0.5" step="0.5" /></div>
+        <div class="control-group"><label id="lblYarnCost">Yarn Cost per Meter (₹)</label><input type="number" id="yarnCost" value="180" min="0" /></div>
+        <div class="control-group"><label id="lblDyeStages">Tie-Dye Stages (Bandha)</label><input type="number" id="dyeStages" value="3" min="0" /></div>
+        <div class="control-group"><label id="lblDyeRate">Cost per Dye Stage (₹)</label><input type="number" id="dyeRate" value="250" min="0" /></div>
+        <div class="control-group"><label id="lblHours">Total Loom Hours</label><input type="number" id="loomHours" value="28" min="1" /></div>
+        <div class="control-group"><label id="lblWage">Fair Hourly Wage (₹)</label><input type="number" id="hourlyWage" value="80" min="1" /></div>
+        <div class="control-group"><label id="lblMargin">Artisan Savings / Margin (%)</label><input type="number" id="marginPct" value="15" min="0" max="100" /></div>
       </div>
-
       <div class="result-box" id="costBreakdown">
         <div class="result-row"><span id="resYarnLbl">Total Yarn Cost</span><span id="resYarn">₹0</span></div>
         <div class="result-row"><span id="resDyeLbl">Total Dye & Tie Cost</span><span id="resDye">₹0</span></div>
@@ -156,93 +115,66 @@
       </div>
     </section>
 
-    <footer>
-      Open-Source Initiative for Odisha's Handloom Weavers • Zero Budget • Hosted on GitHub Pages
-    </footer>
+    <footer>Open-Source Initiative for Odisha's Handloom Weavers • Zero Budget • Hosted on GitHub Pages</footer>
   </div>
 
   <script>
-    // Bilingual Dictionary (English / Odia)
     const i18n = {
       en: {
-        title: "Project Sutradhar",
-        subtitle: "Code the Loom, Keep the Profit • Bandha Grid & Fair-Wage Toolkit",
-        langBtn: "ଓଡ଼ିଆ (Odia)",
-        tabGrid: "1. Bandha Grid Generator",
-        tabCalc: "2. Fair-Wage Calculator",
-        lblGridSize: "Grid Size (Warp × Weft)",
-        lblSymmetry: "Symmetry Mode",
-        lblColor: "Thread Color",
-        clearGrid: "Clear Grid",
-        exportPng: "Download Blueprint (PNG)",
-        lblLength: "Fabric Length (meters)",
-        lblYarnCost: "Yarn Cost per Meter (₹)",
-        lblDyeStages: "Tie-Dye Stages (Bandha)",
-        lblDyeRate: "Cost per Dye Stage (₹)",
-        lblHours: "Total Loom Hours",
-        lblWage: "Fair Hourly Wage (₹)",
-        lblMargin: "Artisan Savings / Margin (%)",
-        resYarnLbl: "Total Yarn Cost",
-        resDyeLbl: "Total Dye & Tie Cost",
-        resLaborLbl: "Fair Labor Value",
-        resSubtotalLbl: "Base Production Cost",
-        resFinalLbl: "Minimum Fair Selling Price"
+        title: "Project Sutradhar", subtitle: "Code the Loom, Keep the Profit • Bandha Grid & Fair-Wage Toolkit",
+        langBtn: "ଓଡ଼ିଆ (Odia)", tabGrid: "1. Bandha Grid Generator", tabCalc: "2. Fair-Wage Calculator",
+        lblGridSize: "Grid Size (Warp × Weft)", lblSymmetry: "Symmetry Mode", lblColor: "Thread Color",
+        clearGrid: "Clear Grid", exportPng: "Download Blueprint (PNG)", clothOff: "Cloth Preview: Off",
+        clothOn: "Cloth Preview: On", lblBleed: "Dye Bleed",
+        clothNote: "Simulated ikat weave preview; actual yarn alignment depends on tie-and-dye tension.",
+        lblLength: "Fabric Length (meters)", lblYarnCost: "Yarn Cost per Meter (₹)",
+        lblDyeStages: "Tie-Dye Stages (Bandha)", lblDyeRate: "Cost per Dye Stage (₹)",
+        lblHours: "Total Loom Hours", lblWage: "Fair Hourly Wage (₹)", lblMargin: "Artisan Savings / Margin (%)",
+        resYarnLbl: "Total Yarn Cost", resDyeLbl: "Total Dye & Tie Cost", resLaborLbl: "Fair Labor Value",
+        resSubtotalLbl: "Base Production Cost", resFinalLbl: "Minimum Fair Selling Price"
       },
       or: {
-        title: "ପ୍ରୋଜେକ୍ଟ ସୂତ୍ରଧର",
-        subtitle: "ତନ୍ତରେ କୋଡ୍, ଲାଭ ନିଜର • ବାନ୍ଧ ଗ୍ରୀଡ୍ ଓ ଉଚିତ ମଜୁରୀ କାଲକୁଲେଟର",
-        langBtn: "English",
-        tabGrid: "୧. ବାନ୍ଧ ଗ୍ରୀଡ୍ ଜେନେରେଟର",
-        tabCalc: "୨. ଉଚିତ ମଜୁରୀ କାଲକୁଲେଟର",
-        lblGridSize: "ଗ୍ରୀଡ୍ ଆକାର (ତାନା × ବାନା)",
-        lblSymmetry: "ସମମିତି ପ୍ରକାର (Symmetry)",
-        lblColor: "ସୂତା ରଙ୍ଗ",
-        clearGrid: "ସଫା କରନ୍ତୁ",
-        exportPng: "ବ୍ଲୁପ୍ରିଣ୍ଟ ଡାଉନଲୋଡ୍ (PNG)",
-        lblLength: "କପଡ଼ା ଲମ୍ବ (ମିଟର)",
-        lblYarnCost: "ପ୍ରତି ମିଟର ସୂତା ଖର୍ଚ୍ଚ (₹)",
-        lblDyeStages: "ରଙ୍ଗ ଓ ବାନ୍ଧ ପର୍ଯ୍ୟାୟ",
-        lblDyeRate: "ପ୍ରତି ରଙ୍ଗ ପର୍ଯ୍ୟାୟ ଖର୍ଚ୍ଚ (₹)",
-        lblHours: "ମୋଟ ତନ୍ତ ସମୟ (ଘଣ୍ଟା)",
-        lblWage: "ଘଣ୍ଟା ପ୍ରତି ଉଚିତ ମଜୁରୀ (₹)",
-        lblMargin: "ବୁଣାକାର ସଞ୍ଚୟ / ଲାଭ (%)",
-        resYarnLbl: "ମୋଟ ସୂତା ଖର୍ଚ୍ଚ",
-        resDyeLbl: "ମୋଟ ରଙ୍ଗ ଓ ବାନ୍ଧ ଖର୍ଚ୍ଚ",
-        resLaborLbl: "ଉଚିତ ଶ୍ରମ ମୂଲ୍ୟ",
-        resSubtotalLbl: "ମୋଟ ଉତ୍ପାଦନ ଖର୍ଚ୍ଚ",
-        resFinalLbl: "ସର୍ବନିମ୍ନ ଉଚିତ ବିକ୍ରୟ ମୂଲ୍ୟ"
+        title: "ପ୍ରୋଜେକ୍ଟ ସୂତ୍ରଧର", subtitle: "ତନ୍ତରେ କୋଡ୍, ଲାଭ ନିଜର • ବାନ୍ଧ ଗ୍ରୀଡ୍ ଓ ଉଚିତ ମଜୁରୀ କାଲକୁଲେଟର",
+        langBtn: "English", tabGrid: "୧. ବାନ୍ଧ ଗ୍ରୀଡ୍ ଜେନେରେଟର", tabCalc: "୨. ଉଚିତ ମଜୁରୀ କାଲକୁଲେଟର",
+        lblGridSize: "ଗ୍ରୀଡ୍ ଆକାର (ତାନା × ବାନା)", lblSymmetry: "ସମମିତି ପ୍ରକାର (Symmetry)", lblColor: "ସୂତା ରଙ୍ଗ",
+        clearGrid: "ସଫା କରନ୍ତୁ", exportPng: "ବ୍ଲୁପ୍ରିଣ୍ଟ ଡାଉନଲୋଡ୍ (PNG)", clothOff: "କପଡ଼ା ପ୍ରିଭ୍ୟୁ: ବନ୍ଦ",
+        clothOn: "କପଡ଼ା ପ୍ରିଭ୍ୟୁ: ଚାଲୁ", lblBleed: "ରଙ୍ଗ ବ୍ୟାପିବା (Bleed)",
+        clothNote: "ଆନୁମାନିକ ଇକତ୍ ବୁଣା ପ୍ରିଭ୍ୟୁ; ପ୍ରକୃତ ସୂତା ମେଳ ବାନ୍ଧ ଓ ଟାଣ ଉପରେ ନିର୍ଭର କରେ।",
+        lblLength: "କପଡ଼ା ଲମ୍ବ (ମିଟର)", lblYarnCost: "ପ୍ରତି ମିଟର ସୂତା ଖର୍ଚ୍ଚ (₹)",
+        lblDyeStages: "ରଙ୍ଗ ଓ ବାନ୍ଧ ପର୍ଯ୍ୟାୟ", lblDyeRate: "ପ୍ରତି ରଙ୍ଗ ପର୍ଯ୍ୟାୟ ଖର୍ଚ୍ଚ (₹)",
+        lblHours: "ମୋଟ ତନ୍ତ ସମୟ (ଘଣ୍ଟା)", lblWage: "ଘଣ୍ଟା ପ୍ରତି ଉଚିତ ମଜୁରୀ (₹)", lblMargin: "ବୁଣାକାର ସଞ୍ଚୟ / ଲାଭ (%)",
+        resYarnLbl: "ମୋଟ ସୂତା ଖର୍ଚ୍ଚ", resDyeLbl: "ମୋଟ ରଙ୍ଗ ଓ ବାନ୍ଧ ଖର୍ଚ୍ଚ", resLaborLbl: "ଉଚିତ ଶ୍ରମ ମୂଲ୍ୟ",
+        resSubtotalLbl: "ମୋଟ ଉତ୍ପାଦନ ଖର୍ଚ୍ଚ", resFinalLbl: "ସର୍ବନିମ୍ନ ଉଚିତ ବିକ୍ରୟ ମୂଲ୍ୟ"
       }
     };
 
     let currentLang = "en";
+    let clothEnabled = false;
+
+    const canvas = document.getElementById("loomCanvas");
+    const ctx = canvas.getContext("2d");
+    const clothCanvas = document.getElementById("clothCanvas");
+    const clothCtx = clothCanvas.getContext("2d");
+    const clothWrap = document.getElementById("clothWrap");
+    const toggleClothBtn = document.getElementById("toggleClothPreview");
+    const clothBleedSelect = document.getElementById("clothBleed");
+
+    function syncClothButtonLabel() {
+      toggleClothBtn.textContent = clothEnabled ? i18n[currentLang].clothOn : i18n[currentLang].clothOff;
+    }
+
     document.getElementById("langToggle").addEventListener("click", () => {
       currentLang = currentLang === "en" ? "or" : "en";
       const t = i18n[currentLang];
-      document.getElementById("title").textContent = t.title;
-      document.getElementById("subtitle").textContent = t.subtitle;
-      document.getElementById("langToggle").textContent = t.langBtn;
-      document.getElementById("tabGrid").textContent = t.tabGrid;
-      document.getElementById("tabCalc").textContent = t.tabCalc;
-      document.getElementById("lblGridSize").textContent = t.lblGridSize;
-      document.getElementById("lblSymmetry").textContent = t.lblSymmetry;
-      document.getElementById("lblColor").textContent = t.lblColor;
-      document.getElementById("clearGrid").textContent = t.clearGrid;
-      document.getElementById("exportPng").textContent = t.exportPng;
-      document.getElementById("lblLength").textContent = t.lblLength;
-      document.getElementById("lblYarnCost").textContent = t.lblYarnCost;
-      document.getElementById("lblDyeStages").textContent = t.lblDyeStages;
-      document.getElementById("lblDyeRate").textContent = t.lblDyeRate;
-      document.getElementById("lblHours").textContent = t.lblHours;
-      document.getElementById("lblWage").textContent = t.lblWage;
-      document.getElementById("lblMargin").textContent = t.lblMargin;
-      document.getElementById("resYarnLbl").textContent = t.resYarnLbl;
-      document.getElementById("resDyeLbl").textContent = t.resDyeLbl;
-      document.getElementById("resLaborLbl").textContent = t.resLaborLbl;
-      document.getElementById("resSubtotalLbl").textContent = t.resSubtotalLbl;
-      document.getElementById("resFinalLbl").textContent = t.resFinalLbl;
+      for (const [id, val] of Object.entries(t)) {
+        const el = document.getElementById(id);
+        if (el && id !== "clothOff" && id !== "clothOn") el.textContent = val;
+      }
+      document.getElementById("lblBleed").textContent = t.lblBleed;
+      document.getElementById("clothNote").textContent = t.clothNote;
+      syncClothButtonLabel();
     });
 
-    // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -252,12 +184,41 @@
       });
     });
 
-    // Module A: Bandha Grid Generator
-    const canvas = document.getElementById("loomCanvas");
-    const ctx = canvas.getContext("2d");
-    let size = 24;
-    let grid = [];
-    let isDrawing = false;
+    let size = 24, grid = [], isDrawing = false;
+
+    function renderClothPreview() {
+      if (!clothEnabled) return;
+      const { width, height } = clothCanvas;
+      const bleed = parseFloat(clothBleedSelect.value) || 1.5;
+      clothCtx.clearRect(0, 0, width, height);
+
+      clothCtx.save();
+      clothCtx.filter = `blur(${bleed}px)`;
+      const tile = 110;
+      for (let x = 0; x < width + tile; x += tile) {
+        for (let y = 0; y < height + tile; y += tile) {
+          clothCtx.drawImage(canvas, x, y, tile, tile);
+        }
+      }
+      clothCtx.restore();
+
+      clothCtx.save();
+      clothCtx.globalAlpha = 0.14;
+      clothCtx.fillStyle = "#1c1917";
+      for (let x = 0; x < width; x += 4) clothCtx.fillRect(x, 0, 1, height);
+      clothCtx.fillStyle = "#fffbeb";
+      for (let y = 0; y < height; y += 4) clothCtx.fillRect(0, y, width, 1);
+      clothCtx.restore();
+
+      const drape = clothCtx.createLinearGradient(0, 0, width, 0);
+      drape.addColorStop(0, "rgba(0,0,0,0.12)");
+      drape.addColorStop(0.25, "rgba(255,255,255,0.08)");
+      drape.addColorStop(0.55, "rgba(0,0,0,0.14)");
+      drape.addColorStop(0.85, "rgba(255,255,255,0.06)");
+      drape.addColorStop(1, "rgba(0,0,0,0.14)");
+      clothCtx.fillStyle = drape;
+      clothCtx.fillRect(0, 0, width, height);
+    }
 
     function initGrid() {
       size = parseInt(document.getElementById("gridSize").value, 10);
@@ -277,6 +238,7 @@
           ctx.strokeRect(c * cell, r * cell, cell, cell);
         }
       }
+      if (clothEnabled) renderClothPreview();
     }
 
     function paintCell(r, c) {
@@ -285,18 +247,9 @@
       const mode = document.getElementById("symmetryMode").value;
       const m = size - 1;
       grid[r][c] = color;
-      if (mode === "mirrorX" || mode === "mirrorXY") {
-        grid[r][m - c] = color;
-      }
-      if (mode === "mirrorXY") {
-        grid[m - r][c] = color;
-        grid[m - r][m - c] = color;
-      }
-      if (mode === "rotational") {
-        grid[c][m - r] = color;
-        grid[m - r][m - c] = color;
-        grid[m - c][r] = color;
-      }
+      if (mode === "mirrorX" || mode === "mirrorXY") grid[r][m - c] = color;
+      if (mode === "mirrorXY") { grid[m - r][c] = color; grid[m - r][m - c] = color; }
+      if (mode === "rotational") { grid[c][m - r] = color; grid[m - r][m - c] = color; grid[m - c][r] = color; }
       drawGrid();
     }
 
@@ -304,9 +257,7 @@
       const rect = canvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      const c = Math.floor(((clientX - rect.left) / rect.width) * size);
-      const r = Math.floor(((clientY - rect.top) / rect.height) * size);
-      return [r, c];
+      return [Math.floor(((clientY - rect.top) / rect.height) * size), Math.floor(((clientX - rect.left) / rect.width) * size)];
     }
 
     canvas.addEventListener("mousedown", e => { isDrawing = true; paintCell(...getPointerCell(e)); });
@@ -325,7 +276,14 @@
       link.click();
     });
 
-    // Module B: Fair-Wage Calculator
+    toggleClothBtn.addEventListener("click", () => {
+      clothEnabled = !clothEnabled;
+      clothWrap.classList.toggle("hidden", !clothEnabled);
+      syncClothButtonLabel();
+      renderClothPreview();
+    });
+    clothBleedSelect.addEventListener("change", renderClothPreview);
+
     function calculateCost() {
       const length = parseFloat(document.getElementById("fabricLength").value) || 0;
       const yarnRate = parseFloat(document.getElementById("yarnCost").value) || 0;
@@ -334,13 +292,11 @@
       const hours = parseFloat(document.getElementById("loomHours").value) || 0;
       const wage = parseFloat(document.getElementById("hourlyWage").value) || 0;
       const margin = parseFloat(document.getElementById("marginPct").value) || 0;
-
       const yarnTotal = length * yarnRate;
       const dyeTotal = stages * dyeRate;
       const laborTotal = hours * wage;
       const subtotal = yarnTotal + dyeTotal + laborTotal;
       const finalPrice = subtotal * (1 + margin / 100);
-
       document.getElementById("resYarn").textContent = `₹${yarnTotal.toFixed(0)}`;
       document.getElementById("resDye").textContent = `₹${dyeTotal.toFixed(0)}`;
       document.getElementById("resLabor").textContent = `₹${laborTotal.toFixed(0)}`;
@@ -349,16 +305,14 @@
     }
 
     document.querySelectorAll("#calcTab input").forEach(inp => inp.addEventListener("input", calculateCost));
-
     initGrid();
     calculateCost();
+
     if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(err => {
-      console.error("SW registration failed:", err);
-    });
-  });
-}
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(err => console.error("SW registration failed:", err));
+      });
+    }
   </script>
 </body>
 </html>
