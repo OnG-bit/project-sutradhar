@@ -1,0 +1,25 @@
+{
+  "name": "Project Sutradhar | ସୂତ୍ରଧର",
+  "short_name": "Sutradhar",
+  "description": "Open-source algorithmic Bandha (Ikat) grid generator and bilingual Odia/English fair-wage calculator for Odisha's handloom weavers.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6f0",
+  "theme_color": "#7c2d12",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
