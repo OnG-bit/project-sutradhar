@@ -24,6 +24,8 @@
     input, select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
     button.action { background: var(--accent); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
     button.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .swatch-row { display: flex; gap: 6px; align-items: center; }
+    .swatch-btn { width: 28px; height: 28px; padding: 0; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); cursor: pointer; }
     .grid-wrap { overflow-x: auto; display: flex; justify-content: center; }
     #loomCanvas { border: 2px solid var(--text); background: #fff; cursor: crosshair; touch-action: none; }
     #clothWrap { margin-top: 12px; }
@@ -72,8 +74,28 @@
           </select>
         </div>
         <div class="control-group">
+          <label id="lblPreset" for="motifPreset">Motif Stamp</label>
+          <select id="motifPreset">
+            <option value="">None</option>
+            <option value="lotus">Lotus Flower (Padma)</option>
+            <option value="rose">8-Petal Rose / Phula</option>
+            <option value="temple">Temple Spire (Kumbha)</option>
+            <option value="pasapalli">Pasapalli Check</option>
+            <option value="shankha">Conch (Shankha)</option>
+          </select>
+        </div>
+        <div class="control-group">
           <label id="lblColor">Thread Color</label>
           <input type="color" id="threadColor" value="#7c2d12" />
+        </div>
+        <div class="control-group">
+          <label id="lblPalette">Bandha Swatches</label>
+          <div class="swatch-row">
+            <button type="button" class="swatch-btn" data-color="#7c2d12" title="Sindoor Rust" style="background:#7c2d12;"></button>
+            <button type="button" class="swatch-btn" data-color="#1e3a8a" title="Indigo" style="background:#1e3a8a;"></button>
+            <button type="button" class="swatch-btn" data-color="#b45309" title="Turmeric Gold" style="background:#b45309;"></button>
+            <button type="button" class="swatch-btn" data-color="#0f766e" title="Peacock Teal" style="background:#0f766e;"></button>
+          </div>
         </div>
         <button class="secondary" id="clearGrid">Clear Grid</button>
         <button class="action" id="exportPng">Download Blueprint (PNG)</button>
@@ -123,9 +145,10 @@
       en: {
         title: "Project Sutradhar", subtitle: "Code the Loom, Keep the Profit • Bandha Grid & Fair-Wage Toolkit",
         langBtn: "ଓଡ଼ିଆ (Odia)", tabGrid: "1. Bandha Grid Generator", tabCalc: "2. Fair-Wage Calculator",
-        lblGridSize: "Grid Size (Warp × Weft)", lblSymmetry: "Symmetry Mode", lblColor: "Thread Color",
-        clearGrid: "Clear Grid", exportPng: "Download Blueprint (PNG)", clothOff: "Cloth Preview: Off",
-        clothOn: "Cloth Preview: On", lblBleed: "Dye Bleed",
+        lblGridSize: "Grid Size (Warp × Weft)", lblSymmetry: "Symmetry Mode", lblPreset: "Motif Stamp",
+        lblColor: "Thread Color", lblPalette: "Bandha Swatches", clearGrid: "Clear Grid",
+        exportPng: "Download Blueprint (PNG)", clothOff: "Cloth Preview: Off", clothOn: "Cloth Preview: On",
+        lblBleed: "Dye Bleed",
         clothNote: "Simulated ikat weave preview; actual yarn alignment depends on tie-and-dye tension.",
         lblLength: "Fabric Length (meters)", lblYarnCost: "Yarn Cost per Meter (₹)",
         lblDyeStages: "Tie-Dye Stages (Bandha)", lblDyeRate: "Cost per Dye Stage (₹)",
@@ -136,9 +159,10 @@
       or: {
         title: "ପ୍ରୋଜେକ୍ଟ ସୂତ୍ରଧର", subtitle: "ତନ୍ତରେ କୋଡ୍, ଲାଭ ନିଜର • ବାନ୍ଧ ଗ୍ରୀଡ୍ ଓ ଉଚିତ ମଜୁରୀ କାଲକୁଲେଟର",
         langBtn: "English", tabGrid: "୧. ବାନ୍ଧ ଗ୍ରୀଡ୍ ଜେନେରେଟର", tabCalc: "୨. ଉଚିତ ମଜୁରୀ କାଲକୁଲେଟର",
-        lblGridSize: "ଗ୍ରୀଡ୍ ଆକାର (ତାନା × ବାନା)", lblSymmetry: "ସମମିତି ପ୍ରକାର (Symmetry)", lblColor: "ସୂତା ରଙ୍ଗ",
-        clearGrid: "ସଫା କରନ୍ତୁ", exportPng: "ବ୍ଲୁପ୍ରିଣ୍ଟ ଡାଉନଲୋଡ୍ (PNG)", clothOff: "କପଡ଼ା ପ୍ରିଭ୍ୟୁ: ବନ୍ଦ",
-        clothOn: "କପଡ଼ା ପ୍ରିଭ୍ୟୁ: ଚାଲୁ", lblBleed: "ରଙ୍ଗ ବ୍ୟାପିବା (Bleed)",
+        lblGridSize: "ଗ୍ରୀଡ୍ ଆକାର (ତାନା × ବାନା)", lblSymmetry: "ସମମିତି ପ୍ରକାର (Symmetry)", lblPreset: "ମୋଟିଫ୍ ଛାଞ୍ଚ",
+        lblColor: "ସୂତା ରଙ୍ଗ", lblPalette: "ବାନ୍ଧ ରଙ୍ଗ", clearGrid: "ସଫା କରନ୍ତୁ",
+        exportPng: "ବ୍ଲୁପ୍ରିଣ୍ଟ ଡାଉନଲୋଡ୍ (PNG)", clothOff: "କପଡ଼ା ପ୍ରିଭ୍ୟୁ: ବନ୍ଦ", clothOn: "କପଡ଼ା ପ୍ରିଭ୍ୟୁ: ଚାଲୁ",
+        lblBleed: "ରଙ୍ଗ ବ୍ୟାପିବା (Bleed)",
         clothNote: "ଆନୁମାନିକ ଇକତ୍ ବୁଣା ପ୍ରିଭ୍ୟୁ; ପ୍ରକୃତ ସୂତା ମେଳ ବାନ୍ଧ ଓ ଟାଣ ଉପରେ ନିର୍ଭର କରେ।",
         lblLength: "କପଡ଼ା ଲମ୍ବ (ମିଟର)", lblYarnCost: "ପ୍ରତି ମିଟର ସୂତା ଖର୍ଚ୍ଚ (₹)",
         lblDyeStages: "ରଙ୍ଗ ଓ ବାନ୍ଧ ପର୍ଯ୍ୟାୟ", lblDyeRate: "ପ୍ରତି ରଙ୍ଗ ପର୍ଯ୍ୟାୟ ଖର୍ଚ୍ଚ (₹)",
@@ -146,6 +170,64 @@
         resYarnLbl: "ମୋଟ ସୂତା ଖର୍ଚ୍ଚ", resDyeLbl: "ମୋଟ ରଙ୍ଗ ଓ ବାନ୍ଧ ଖର୍ଚ୍ଚ", resLaborLbl: "ଉଚିତ ଶ୍ରମ ମୂଲ୍ୟ",
         resSubtotalLbl: "ମୋଟ ଉତ୍ପାଦନ ଖର୍ଚ୍ଚ", resFinalLbl: "ସର୍ବନିମ୍ନ ଉଚିତ ବିକ୍ରୟ ମୂଲ୍ୟ"
       }
+    };
+
+    const MOTIF_STAMPS = {
+      lotus: [
+        "........oo........",
+        "......oooooo......",
+        ".....oo.oo.oo.....",
+        "...ooo.oooo.ooo...",
+        "..oooo.oooo.oooo..",
+        ".ooooo..oo..ooooo.",
+        "oooooooooooooooooo",
+        ".oooooooooooooooo.",
+        "..oooooooooooooo..",
+        "...oooooooooooo...",
+        ".....oooooooo.....",
+        ".......oooo......."
+      ],
+      rose: [
+        ".....oooooo.....",
+        "...oooooooooo...",
+        "..ooo.oooo.ooo..",
+        ".ooo..oooo..ooo.",
+        ".ooo.oooooo.ooo.",
+        "oooooooooooooooo",
+        "oooooooooooooooo",
+        ".ooo.oooooo.ooo.",
+        ".ooo..oooo..ooo.",
+        "..ooo.oooo.ooo..",
+        "...oooooooooo...",
+        ".....oooooo....."
+      ],
+      temple: [
+        ".......oo.......",
+        "......oooo......",
+        ".....oooooo.....",
+        "....oooooooo....",
+        "...oo..oo..oo...",
+        "..oooooooooooo..",
+        ".oooo..oo..oooo.",
+        "oooooooooooooooo"
+      ],
+      pasapalli: [
+        "oo..oo..oo..oo..",
+        "o..oo..oo..oo..o",
+        "..oo..oo..oo..oo",
+        ".oo..oo..oo..oo.",
+        "oo..oo..oo..oo.."
+      ],
+      shankha: [
+        ".....oooooo.....",
+        "...oooooooooo...",
+        "..ooo......ooo..",
+        "..oo..oooo..oo..",
+        "..oo.oo..oo.oo..",
+        "...oo..oo..oo...",
+        "....oooooooo....",
+        "......oooo......"
+      ]
     };
 
     let currentLang = "en";
@@ -158,6 +240,7 @@
     const clothWrap = document.getElementById("clothWrap");
     const toggleClothBtn = document.getElementById("toggleClothPreview");
     const clothBleedSelect = document.getElementById("clothBleed");
+    const motifPresetSelect = document.getElementById("motifPreset");
 
     function syncClothButtonLabel() {
       toggleClothBtn.textContent = clothEnabled ? i18n[currentLang].clothOn : i18n[currentLang].clothOff;
@@ -253,6 +336,23 @@
       drawGrid();
     }
 
+    function stampMotif(name) {
+      const art = MOTIF_STAMPS[name];
+      if (!art) return;
+      initGrid();
+      const color = document.getElementById("threadColor").value;
+      const startR = Math.max(0, Math.floor((size - art.length) / 2));
+      const startC = Math.max(0, Math.floor((size - art[0].length) / 2));
+      art.forEach((row, r) => {
+        [...row].forEach((ch, c) => {
+          if (ch === "o" && r + startR < size && c + startC < size) {
+            grid[r + startR][c + startC] = color;
+          }
+        });
+      });
+      drawGrid();
+    }
+
     function getPointerCell(e) {
       const rect = canvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -267,8 +367,23 @@
     canvas.addEventListener("touchmove", e => { e.preventDefault(); if (isDrawing) paintCell(...getPointerCell(e)); });
     window.addEventListener("touchend", () => { isDrawing = false; });
 
-    document.getElementById("gridSize").addEventListener("change", initGrid);
-    document.getElementById("clearGrid").addEventListener("click", initGrid);
+    document.getElementById("gridSize").addEventListener("change", () => {
+      initGrid();
+      if (motifPresetSelect.value) stampMotif(motifPresetSelect.value);
+    });
+    document.getElementById("clearGrid").addEventListener("click", () => {
+      motifPresetSelect.value = "";
+      initGrid();
+    });
+    motifPresetSelect.addEventListener("change", (e) => {
+      stampMotif(e.target.value);
+    });
+    document.querySelectorAll(".swatch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("threadColor").value = btn.dataset.color;
+        if (motifPresetSelect.value) stampMotif(motifPresetSelect.value);
+      });
+    });
     document.getElementById("exportPng").addEventListener("click", () => {
       const link = document.createElement("a");
       link.download = `sutradhar-bandha-${size}x${size}.png`;
